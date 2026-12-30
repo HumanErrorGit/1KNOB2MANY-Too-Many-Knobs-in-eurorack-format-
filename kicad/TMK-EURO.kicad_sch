@@ -1,0 +1,249 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "f06ee470-9f17-566f-acbe-e938112d46d9")
+	(paper "A4")
+	(title_block
+		(title "1KNOB2MANY (Too Many Knobs) - Eurorack")
+		(date "2026-12-30")
+		(rev "0.2.0")
+		(comment 1 "Original design: Tim Escobedo")
+		(comment 2 "Eurorack adaptation: Koek en NMNN")
+	)
+	(lib_symbols)
+	(text "WHAT CHANGED VERSUS THE EAGLE SCHEMATIC (TMK-EURO-0.1.1x)\n 1. Dual supply. -12 V is now used; signal reference is GND, the VR\n    half-supply net (R3, R5, C1) is removed.\n 2. U1 V+ was tied to the 100k/100k bias net, so the op-amp had no\n    supply. U1 now runs from buffered starved rails +VS / -VS.\n 3. STARVE was a 1k pot straight across 12 V (144 mW in a 50 mW pot).\n    Now a 100k pot steering two emitter followers (Q3, Q4).\n 4. CV inputs: the 4N35 phototransistors (OK1, OK2, R1, R2, R9, R10)\n    cannot act as resistors and their LEDs were unprotected against\n    negative CV. Replaced by LM13700 voltage-controlled resistors.\n 5. Stage 1 / 2 level pots were wired as series rheostats and all\n    outputs were passive (up to 0.5 MOhm source impedance).\n    Now real dividers plus op-amp buffers, 1k output impedance.\n 6. Stage 3 output was limited to about 2.4 Vpp; x4.3 gain added.\n 7. Reverse-polarity diodes and bulk caps on both rails, 100n\n    decoupling at every IC, R20 protects the starved U1A input.\n 8. Pot ends, unused pins and power nets made explicit so ERC is clean."
+		(exclude_from_sim no)
+		(at 149.86 78.74 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "325d5d04-8929-57c8-ad1f-f391b76cd07a")
+	)
+	(text "1KNOB2MANY  -  \"Too Many Knobs\" fuzz in Eurorack format"
+		(exclude_from_sim no)
+		(at 15.24 17.78 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "e91092c0-230e-5c6f-904a-f1e408f13cee")
+	)
+	(text "Original circuit: Tim Escobedo.  Eurorack adaptation: Koek en NMNN.  Rev 0.2: schematic redrawn and corrected in KiCad 10 (the PCB has not been redone yet)."
+		(exclude_from_sim no)
+		(at 15.24 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "f13247f5-a2fa-5700-af36-db6823cbd290")
+	)
+	(text "SIGNAL FLOW\nIN -> INPUT level -> fuzz core U1A (LED feedback, LEAKBACK divider,\nMUFFLEPASS / RESONATOR positive-feedback network) -> STAGE 1 out\n-> single op-amp full-wave rectifier U1B -> STAGE 2 out\n-> BIAS blend -> asymmetric diode clipper -> STAGE 3 / OUT.\n\nSHEETS\n2  Fuzz core     input, U1A core, U1B rectifier, clipper\n3  CV control    CV inputs, V-to-I converters, LM13700 VCRs\n4  Outputs       level pots, output buffers, jacks\n5  Power         Eurorack header, protection, starve, decoupling\n\nINTER-SHEET NETS (global labels)\nIN_LVL, MUFFLE_W, CORE_P   core <-> VCRs\nSTG1, STG2, CLIP           core -> outputs\n+VS, -VS                   starved supply for U1"
+		(exclude_from_sim no)
+		(at 17.78 78.74 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "f20bf003-47ed-5757-abf9-a745744075e6")
+	)
+	(sheet
+		(at 149.86 43.18)
+		(size 55.88 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 0.3)
+		)
+		(uuid "8cfd0b53-606d-5b7d-95de-77ad7964c829")
+		(property "Sheetname" "Outputs"
+			(at 149.86 42.418 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "outputs.kicad_sch"
+			(at 149.86 69.342 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "TMK-EURO"
+				(path "/f06ee470-9f17-566f-acbe-e938112d46d9"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 17.78 43.18)
+		(size 55.88 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 0.3)
+		)
+		(uuid "9309b56a-172b-58ae-896d-2f4b27a9a0bf")
+		(property "Sheetname" "Fuzz core"
+			(at 17.78 42.418 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "core.kicad_sch"
+			(at 17.78 69.342 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "TMK-EURO"
+				(path "/f06ee470-9f17-566f-acbe-e938112d46d9"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 83.82 43.18)
+		(size 55.88 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 0.3)
+		)
+		(uuid "e6934eff-0556-59df-b492-b83b3ee57b14")
+		(property "Sheetname" "CV control"
+			(at 83.82 42.418 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "cv.kicad_sch"
+			(at 83.82 69.342 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "TMK-EURO"
+				(path "/f06ee470-9f17-566f-acbe-e938112d46d9"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 215.9 43.18)
+		(size 55.88 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 0.3)
+		)
+		(uuid "ed070e53-b49c-561e-9c29-dbc448a99c8d")
+		(property "Sheetname" "Power"
+			(at 215.9 42.418 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 215.9 69.342 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "TMK-EURO"
+				(path "/f06ee470-9f17-566f-acbe-e938112d46d9"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

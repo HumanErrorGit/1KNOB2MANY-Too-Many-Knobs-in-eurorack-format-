@@ -93,3 +93,11 @@ $RECYCLE.BIN/
 
 # Windows shortcuts
 *.lnk
+
+# KiCad
+*.kicad_prl
+*-backups/
+_autosave-*
+*.lck
+fp-info-cache
+~*.lck

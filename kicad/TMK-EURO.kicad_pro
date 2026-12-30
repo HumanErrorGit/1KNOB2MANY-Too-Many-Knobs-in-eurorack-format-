@@ -1,0 +1,53 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "diff_pair_dimensions": [],
+      "drc_exclusions": [],
+      "rules": {},
+      "track_widths": [],
+      "via_dimensions": []
+    }
+  },
+  "boards": [],
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "TMK-EURO.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [],
+    "meta": {
+      "version": 0
+    }
+  },
+  "pcbnew": {
+    "page_layout_descr_file": ""
+  },
+  "sheets": [
+    [
+      "f06ee470-9f17-566f-acbe-e938112d46d9",
+      "Root"
+    ],
+    [
+      "9309b56a-172b-58ae-896d-2f4b27a9a0bf",
+      "Fuzz core"
+    ],
+    [
+      "e6934eff-0556-59df-b492-b83b3ee57b14",
+      "CV control"
+    ],
+    [
+      "8cfd0b53-606d-5b7d-95de-77ad7964c829",
+      "Outputs"
+    ],
+    [
+      "ed070e53-b49c-561e-9c29-dbc448a99c8d",
+      "Power"
+    ]
+  ],
+  "text_variables": {}
+}

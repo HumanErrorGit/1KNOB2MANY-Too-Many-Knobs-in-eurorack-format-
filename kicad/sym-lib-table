@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "TMK")(type "KiCad")(uri "${KIPRJMOD}/TMK.kicad_sym")(options "")(descr "1KNOB2MANY project symbols"))
+)
